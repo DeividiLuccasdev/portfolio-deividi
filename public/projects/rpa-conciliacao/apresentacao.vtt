@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.000 --> 00:01.500
+O robô faz login no ERP Full-Stack com o usuário dele.
+
+00:01.500 --> 00:03.500
+Abre Contas a Pagar e preenche a fatura extraída do PDF, com a razão social oficial da Receita.
+
+00:03.500 --> 00:10.500
+Cada fatura válida é lançada e o ERP devolve o protocolo: CP-000001, CP-000002 e CP-000003.
+
+00:10.500 --> 00:14.300
+A nota 1001 chega de novo em outro PDF: o próprio ERP recusa como duplicada, e o robô registra erro de negócio.

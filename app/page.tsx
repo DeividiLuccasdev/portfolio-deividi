@@ -17,6 +17,7 @@ import {
   Menu,
   Server,
   Smartphone,
+  Workflow,
   X,
 } from "lucide-react";
 
@@ -715,6 +716,25 @@ export default function Home() {
             />
           </div>
 
+          {/* RPA DE CONCILIAÇÃO E FATURAMENTO */}
+          <div className="mt-6">
+            <Projeto
+              icone={Workflow}
+              titulo="RPA de Conciliação e Faturamento"
+              descricao="Robô de contas a pagar em Python: busca faturas de fornecedores em PDF no e-mail (IMAP) ou numa pasta, extrai CNPJ, valor, vencimento e número da nota com Regex, valida o CNPJ na Receita (BrasilAPI, com ReceitaWS de reserva) e lança cada fatura no Contas a Pagar do ERP Full-Stack pelo navegador, com Playwright. No fim, gera um Excel com o status de cada item e envia o resumo por e-mail ou Slack/Teams. Arquitetura em etapas no estilo REFramework, erro de negócio separado de erro de sistema (com retry) e uma fatura nunca lançada duas vezes: trava de instância, reserva atômica dos PDFs, diário de lançamentos e recuperação do protocolo quando a resposta do ERP se perde. São 27 testes, incluindo processos disputando os mesmos arquivos, que revelaram e corrigiram uma corrida real no Windows."
+              tecnologias={["Python", "Playwright", "Regex", "BrasilAPI", "openpyxl", "Pytest", "Node.js", "PostgreSQL"]}
+              link="https://github.com/DeividiLuccasdev/rpa-conciliacao-faturamento"
+              video="/projects/rpa-conciliacao/apresentacao.mp4"
+              legendas="/projects/rpa-conciliacao/apresentacao.vtt"
+              duracaoVideo="14 s"
+              galeria={[
+                { src: "/projects/rpa-conciliacao/faturas-lancadas.jpg", nome: "Faturas lançadas" },
+                { src: "/projects/rpa-conciliacao/preenchimento.jpg", nome: "Preenchimento" },
+                { src: "/projects/rpa-conciliacao/nota-duplicada.jpg", nome: "Nota duplicada" },
+              ]}
+            />
+          </div>
+
           {/* OUTROS PROJETOS */}
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <Projeto
@@ -756,7 +776,7 @@ export default function Home() {
             <Projeto
               icone={BriefcaseBusiness}
               titulo="ERP Full-Stack"
-              descricao="Gestão comercial com clientes, produtos, estoque, pedidos e vendas. Perfis ADMIN e operador, histórico de todas as movimentações de estoque e baixa protegida contra vendas simultâneas."
+              descricao="Gestão comercial com clientes, produtos, estoque, pedidos, vendas e contas a pagar. Perfis ADMIN e operador, histórico de todas as movimentações de estoque, baixa protegida contra vendas simultâneas e lançamento de faturas com bloqueio de nota duplicada e Idempotency-Key."
               tecnologias={[
                 "React",
                 "TypeScript",
