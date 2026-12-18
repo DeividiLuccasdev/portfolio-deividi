@@ -19,6 +19,8 @@ const TECNOLOGIAS = [
   "Microsserviços",
   "Git",
   "GitHub",
+  "n8n",
+  "RAG",
 ];
 
 const DIFERENCIAIS = [
@@ -28,6 +30,10 @@ const DIFERENCIAIS = [
   "Conhecimento em bancos de dados relacionais",
   "Perfil analítico, colaborativo e proativo",
   "Interesse em inovação, IA e automação",
+  "Segurança: autenticação JWT, permissões por perfil, RLS e auditoria de dependências",
+  "Idempotência: nenhuma operação lançada duas vezes (Idempotency-Key e diário de lançamentos)",
+  "Tratamento de concorrência e condições de corrida (travas e reservas atômicas)",
+  "Resiliência: retry, separação entre erro de negócio e erro de sistema e recuperação de falhas",
 ];
 
 function Cartao({
@@ -82,7 +88,7 @@ export default function SobreMim() {
           </p>
 
           <p className="mt-2 text-sm uppercase tracking-[0.45em] text-cyan-300">
-            Full Stack
+            Full Stack · AI Builder
           </p>
 
           <p className="mt-6 max-w-2xl leading-7 text-slate-300">
@@ -92,6 +98,14 @@ export default function SobreMim() {
             Next.js, C#/.NET, Go, Python e bancos de dados relacionais, buscando
             sempre soluções eficientes, organizadas e com boa experiência para o
             usuário.
+          </p>
+
+          <p className="mt-4 max-w-2xl leading-7 text-slate-300">
+            Como AI Builder, cria robôs de RPA com Playwright e Selenium, fluxos
+            de automação com n8n, leitura de documentos com OCR e extração de
+            PDF e XML, e soluções com IA (LLMs, RAG, agentes e MCP) que levam
+            processos reais para produção, com segurança, idempotência,
+            tratamento de concorrência e testes automatizados.
           </p>
         </div>
 

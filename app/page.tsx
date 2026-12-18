@@ -1,12 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import TechBadge from "./TechBadge";
+import TechBadge, { IconeTecnologia } from "./TechBadge";
 import SobreMim from "./SobreMim";
+import { useInclinacao3D } from "./useInclinacao3D";
+import dynamic from "next/dynamic";
+
+// A cena 3D só carrega no navegador e depois do resto da página.
+const Cena3D = dynamic(() => import("./Cena3D"), { ssr: false });
 import { useEffect, useState } from "react";
 import {
   ArrowUp,
   ArrowUpRight,
+  Bot,
   BrainCircuit,
   BriefcaseBusiness,
   CheckCircle2,
@@ -16,6 +22,7 @@ import {
   Mail,
   Menu,
   Server,
+  ShieldCheck,
   Smartphone,
   Workflow,
   X,
@@ -36,6 +43,11 @@ const tecnologias = [
   "LLMs / IA",
   "Git",
   "Docker",
+  "Playwright",
+  "Selenium",
+  "Supabase",
+  "OpenAI",
+  "Claude Code",
 ];
 
 const AVISO_RENDER =
@@ -83,6 +95,8 @@ const gruposTecnologias = [
       "Go",
       "APIs REST",
       "JWT",
+      "FastAPI",
+      "Celery",
     ],
   },
   {
@@ -94,6 +108,9 @@ const gruposTecnologias = [
       "SQL",
       "Prisma ORM",
       "Modelagem de dados",
+      "Supabase",
+      "Redis",
+      "SQLAlchemy",
     ],
   },
   {
@@ -107,6 +124,38 @@ const gruposTecnologias = [
       "Docker",
       "Postman",
       "VS Code",
+      "OpenAI",
+      "Claude Code",
+      "MCP",
+      "Agentes de IA",
+      "RAG",
+    ],
+  },
+  {
+    titulo: "Automação & RPA",
+    icone: Bot,
+    tecnologias: [
+      "Playwright",
+      "Selenium",
+      "n8n",
+      "OCR (Tesseract)",
+      "Extração de PDF",
+      "XML NF-e / NFS-e",
+      "PowerShell",
+      "FFmpeg",
+    ],
+  },
+  {
+    titulo: "Qualidade & DevOps",
+    icone: Workflow,
+    tecnologias: [
+      "GitHub Actions",
+      "CI/CD",
+      "Vercel",
+      "Render",
+      "Pytest",
+      "Testes automatizados",
+      "Auditoria de dependências",
     ],
   },
 ];
@@ -116,22 +165,41 @@ const destaques = [
     titulo: "Full Stack",
     subtitulo: "Frontend + Backend",
     descricao:
-      "Desenvolvimento completo de aplicações, da interface ao backend e banco de dados.",
+      "Desenvolvimento completo de aplicações, da interface ao backend e banco de dados, com dashboards, autenticação e deploy em nuvem.",
     icone: Layers3,
+    stack: ["React", "Next.js", "Node.js", "PostgreSQL"],
   },
   {
     titulo: "REST APIs",
     subtitulo: "Integrações",
     descricao:
-      "Construção e consumo de APIs para integração entre sistemas e regras de negócio.",
+      "Construção e consumo de APIs para integração entre sistemas e regras de negócio, com autenticação JWT e microsserviços.",
     icone: Server,
+    stack: ["FastAPI", "Express", "JWT", "Postman"],
   },
   {
     titulo: "IA",
-    subtitulo: "LLMs",
+    subtitulo: "LLMs, RAG e agentes",
     descricao:
-      "Integração com Inteligência Artificial para automação, análise e ganho de produtividade.",
+      "Integração com Inteligência Artificial para automação, análise e ganho de produtividade: assistentes, leitura de documentos e agentes que agem nos sistemas.",
     icone: BrainCircuit,
+    stack: ["OpenAI", "Claude Code", "MCP", "RAG"],
+  },
+  {
+    titulo: "RPA & Automação",
+    subtitulo: "Robôs em produção",
+    descricao:
+      "Robôs que operam portais e sistemas pelo navegador, leem notas fiscais e PDFs com OCR e rodam fluxos de automação de ponta a ponta.",
+    icone: Bot,
+    stack: ["Playwright", "Selenium", "n8n", "OCR (Tesseract)"],
+  },
+  {
+    titulo: "Confiabilidade",
+    subtitulo: "Segurança e qualidade",
+    descricao:
+      "Idempotência, tratamento de concorrência, retry e testes automatizados no CI, para que nada seja lançado duas vezes nem se perca.",
+    icone: ShieldCheck,
+    stack: ["GitHub Actions", "Pytest", "Docker", "Supabase"],
   },
   {
     titulo: "Mobile-first",
@@ -139,6 +207,7 @@ const destaques = [
     descricao:
       "Interfaces pensadas para funcionar bem no celular, tablet e desktop.",
     icone: Smartphone,
+    stack: ["Tailwind CSS", "React Native", "Vite"],
   },
 ];
 
@@ -321,7 +390,15 @@ export default function Home() {
           id="inicio"
           className="relative mx-auto flex min-h-screen max-w-7xl items-center px-6 pb-10 pt-28"
         >
-        <div className="grid w-full items-center gap-10 xl:grid-cols-[minmax(0,1.8fr)_minmax(0,0.7fr)]">
+        {/* Cena 3D de fundo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 opacity-30 xl:opacity-100"
+        >
+          <Cena3D />
+        </div>
+
+        <div className="relative grid w-full items-center gap-10 xl:grid-cols-[minmax(0,1.8fr)_minmax(0,0.7fr)]">
           <div>
    <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-6 py-3 text-base font-semibold text-emerald-300 shadow-lg shadow-emerald-500/10">
   <span className="h-3 w-3 animate-pulse rounded-full bg-emerald-400" />
@@ -352,6 +429,12 @@ export default function Home() {
                 <p className="mt-3 text-3xl font-black leading-tight tracking-tight sm:whitespace-nowrap sm:text-[clamp(1.5rem,2.8vw,2.25rem)]">
                   Desenvolvedor{" "}
                   <span className="text-cyan-400">Full Stack</span>
+                  <span className="block">
+                    <span className="text-slate-500">&amp;</span>{" "}
+                    <span className="bg-gradient-to-r from-purple-400 to-cyan-300 bg-clip-text text-transparent">
+                      AI Builder
+                    </span>
+                  </span>
                 </p>
               </div>
             </div>
@@ -360,7 +443,10 @@ export default function Home() {
               soluções com Inteligência Artificial. Atuo e tenho experiência com
               RPA, automação de processos e integrações entre sistemas, conduzindo
               soluções de ponta a ponta e transformando regras de negócio em
-              produtos funcionais e bem estruturados.
+              produtos funcionais e bem estruturados. Como AI Builder, crio robôs
+              com Playwright e Selenium, fluxos com n8n e soluções com LLMs, RAG
+              e agentes de IA, prontos para produção com segurança, idempotência
+              e testes automatizados.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-2">
@@ -392,17 +478,33 @@ export default function Home() {
               </a>
             </div>
 
-           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
   {destaques.map((item) => {
     const Icone = item.icone;
 
     return (
-      <div
+      <Inclinavel
         key={item.titulo}
-        className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-cyan-400/[0.06] hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]"
+        graus={10}
+        className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-cyan-400/[0.06] hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]"
       >
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 transition group-hover:scale-105 group-hover:bg-cyan-400/20">
-          <Icone size={22} />
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 transition group-hover:scale-105 group-hover:bg-cyan-400/20">
+            <Icone size={22} />
+          </div>
+
+          {/* Logos das tecnologias, sobrepostos */}
+          <div className="flex -space-x-2">
+            {item.stack.map((tecnologia) => (
+              <span
+                key={tecnologia}
+                title={tecnologia}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900 shadow-lg shadow-black/40 transition group-hover:-translate-y-0.5"
+              >
+                <IconeTecnologia nome={tecnologia} tamanho={17} />
+              </span>
+            ))}
+          </div>
         </div>
 
         <h3 className="text-xl font-bold text-white">{item.titulo}</h3>
@@ -415,12 +517,21 @@ export default function Home() {
           {item.descricao}
         </p>
 
-        <div className="mt-4 h-px w-full bg-gradient-to-r from-cyan-400/30 to-transparent" />
+        <div className="mt-auto pt-4">
+          <div className="h-px w-full bg-gradient-to-r from-cyan-400/30 to-transparent" />
 
-        <span className="mt-4 inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-300">
-          Destaque do perfil
-        </span>
-      </div>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {item.stack.map((tecnologia) => (
+              <TechBadge
+                key={tecnologia}
+                nome={tecnologia}
+                tamanho={12}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-300"
+              />
+            ))}
+          </div>
+        </div>
+      </Inclinavel>
     );
   })}
 </div>
@@ -463,6 +574,14 @@ export default function Home() {
                     <span className="text-blue-300">role</span>:{" "}
                     <span className="text-emerald-300">
                       &quot;Full Stack&quot;
+                    </span>
+                    ,
+                  </p>
+
+                  <p>
+                    <span className="text-blue-300">ai</span>:{" "}
+                    <span className="text-emerald-300">
+                      &quot;AI Builder&quot;
                     </span>
                     ,
                   </p>
@@ -536,7 +655,7 @@ export default function Home() {
             subtitulo="Ferramentas que utilizo para transformar ideias em software."
           />
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {gruposTecnologias.map((grupo) => {
               const Icone = grupo.icone;
 
@@ -735,6 +854,26 @@ export default function Home() {
             />
           </div>
 
+          {/* AUTOMAÇÃO DE ESTOQUE (demonstração de referência) */}
+          <div className="mt-6">
+            <Projeto
+              icone={Bot}
+              titulo="Automação de Estoque no Varejo"
+              descricao="Demonstração de referência de um robô de estoque para loja virtual. O robô abre o módulo de estoque, filtra por canal e categoria, compara o saldo de cada produto com o estoque mínimo e destaca o que está em falta. Em seguida, calcula a reposição sugerida (no exemplo, 7 teclados para chegar ao mínimo de 10) e deixa a compra aguardando a aprovação do responsável. Etapas que exigem verificação humana, como o reCAPTCHA, ficam com o usuário. Fluxo simulado com dados fictícios."
+              tecnologias={["RPA", "Automação web", "Regras de negócio", "Controle de estoque", "Aprovação humana"]}
+              video="/projects/automacao-estoque/automacao-estoque.mp4"
+              legendas="/projects/automacao-estoque/apresentacao.vtt"
+              duracaoVideo="28 s"
+              notaVideo="Demonstração de referência com fluxo simulado, loja fictícia e dados fictícios."
+              galeria={[
+                { src: "/projects/automacao-estoque/painel.jpg", nome: "Painel" },
+                { src: "/projects/automacao-estoque/filtros.jpg", nome: "Filtros" },
+                { src: "/projects/automacao-estoque/analise.jpg", nome: "Análise de estoque" },
+                { src: "/projects/automacao-estoque/reposicao.jpg", nome: "Reposição" },
+              ]}
+            />
+          </div>
+
           {/* OUTROS PROJETOS */}
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <Projeto
@@ -830,8 +969,8 @@ export default function Home() {
               periodo="Em atividade"
               empresa="EXO - EXPANDING HUMAN CAPABILITIES"
               cargo="Desenvolvedor de Automações e Integrações | RPA, APIs REST e Inteligência Artificial (IA)"
-              texto="Desenvolvimento de soluções de automação e integração para uma rede de seguradoras, com atuação de ponta a ponta: levantamento de requisitos, mapeamento de processos, desenvolvimento, implantação e sustentação em produção. Automação de tarefas, integração entre sistemas por APIs REST e aplicação de Inteligência Artificial, com acompanhamento das execuções, resolução de falhas e melhoria contínua dos processos."
-              tecnologias="RPA • APIs REST • Integrações entre sistemas • Inteligência Artificial • Automação de processos"
+              texto="Desenvolvimento de soluções de automação e integração para uma rede de seguradoras, com atuação de ponta a ponta: levantamento de requisitos, mapeamento de processos, desenvolvimento, implantação e sustentação em produção. Automação de tarefas, integração entre sistemas por APIs REST e aplicação de Inteligência Artificial, com acompanhamento das execuções, resolução de falhas e melhoria contínua dos processos. Robôs em Playwright e Selenium operando portais de cerca de 10 seguradoras, leitura de notas fiscais, orçamentos e laudos com OCR e extração de PDF e XML, portal de acompanhamento em Next.js com Supabase e entrega contínua com testes automatizados no GitHub Actions."
+              tecnologias="RPA • APIs REST • Integrações entre sistemas • Inteligência Artificial • Automação de processos • Playwright • Selenium • OCR • Next.js • Supabase • GitHub Actions"
             />
           <Experiencia
             periodo="2024 — 2026"
@@ -1020,6 +1159,23 @@ function Diferencial({
   );
 }
 
+function Inclinavel({
+  graus,
+  className,
+  children,
+}: {
+  graus?: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const inclinacao = useInclinacao3D<HTMLDivElement>(graus);
+  return (
+    <div {...inclinacao} className={className}>
+      {children}
+    </div>
+  );
+}
+
 function Projeto({
   icone: Icone,
   titulo,
@@ -1032,6 +1188,7 @@ function Projeto({
   video,
   legendas,
   duracaoVideo,
+  notaVideo,
 }: {
   icone: typeof Code2;
   titulo: string;
@@ -1044,12 +1201,14 @@ function Projeto({
   video?: string;
   legendas?: string;
   duracaoVideo?: string;
+  notaVideo?: string;
 }) {
   const [imagemAtiva, setImagemAtiva] = useState(0);
   const [videoAtivo, setVideoAtivo] = useState(false);
   const imagemAtual = galeria?.[imagemAtiva]?.src ?? imagem;
+  const inclinacao = useInclinacao3D<HTMLElement>(4);
   return (
-    <article className="group overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.025] transition duration-300 hover:-translate-y-2 hover:border-cyan-400/25">
+    <article {...inclinacao} className="group overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.025] transition duration-300 hover:-translate-y-2 hover:border-cyan-400/25">
       
       {(imagemAtual || video) && (
   <div className="border-b border-white/[0.08] bg-slate-950/70 p-5">
@@ -1106,7 +1265,7 @@ function Projeto({
         {video && <button type="button" aria-pressed={videoAtivo} onClick={() => setVideoAtivo(true)} className={`rounded-lg border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 ${videoAtivo ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-300" : "border-cyan-400/25 bg-cyan-400/5 text-cyan-300 hover:bg-cyan-400/10"}`}>{duracaoVideo ? `Vídeo · ${duracaoVideo}` : "Vídeo"}</button>}
       </div>
     )}
-    {videoAtivo && video && <p className="mt-3 text-xs leading-6 text-slate-400">Apresentação com telas reais do projeto em execução. Dados fictícios e sistemas simulados. <a href={video} download className="text-cyan-300 underline underline-offset-4">Baixar vídeo</a></p>}
+    {videoAtivo && video && <p className="mt-3 text-xs leading-6 text-slate-400">{notaVideo ?? "Apresentação com telas reais do projeto em execução. Dados fictícios e sistemas simulados."} <a href={video} download className="text-cyan-300 underline underline-offset-4">Baixar vídeo</a></p>}
   </div>
 )}
 
