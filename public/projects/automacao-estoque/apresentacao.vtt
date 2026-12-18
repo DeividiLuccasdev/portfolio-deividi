@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:05.000
+O robô abre o painel de operações e entra no módulo de estoque da loja virtual.
+
+00:05.000 --> 00:10.000
+Aplica os filtros: canal loja virtual, categoria informática e estoque mínimo de 10 unidades.
+
+00:10.000 --> 00:15.000
+Compara o saldo de cada produto com o mínimo e destaca o item em falta: o teclado USB, com 3 unidades.
+
+00:15.000 --> 00:20.000
+Sugere repor 7 unidades e deixa a compra aguardando a aprovação do responsável.
+
+00:20.000 --> 00:28.000
+Simulação visual: a verificação reCAPTCHA é resolvida pelo próprio usuário, não pelo robô.

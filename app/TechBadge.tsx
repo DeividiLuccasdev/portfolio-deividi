@@ -3,11 +3,28 @@ import {
   Boxes,
   BrainCircuit,
   Database,
+  FileSearch,
+  FileText,
+  FlaskConical,
   Network,
+  RefreshCw,
+  ScanText,
   Server,
   ShieldCheck,
 } from "lucide-react";
 import {
+  SiAnthropic,
+  SiCelery,
+  SiClaude,
+  SiFfmpeg,
+  SiGithubactions,
+  SiModelcontextprotocol,
+  SiRedis,
+  SiRender,
+  SiSelenium,
+  SiSupabase,
+  SiVercel,
+  SiXml,
   SiCss,
   SiDocker,
   SiDotnet,
@@ -35,7 +52,12 @@ import {
   SiTypescript,
   SiVite,
 } from "react-icons/si";
-import { TbBrandCSharp } from "react-icons/tb";
+import {
+  TbBrandCSharp,
+  TbBrandOpenai,
+  TbBrandPowershell,
+} from "react-icons/tb";
+import { IconeN8n, IconePlaywright } from "./IconesMarcas";
 import { VscVscode } from "react-icons/vsc";
 
 type Icone = ComponentType<{ size?: number; color?: string; className?: string }>;
@@ -82,8 +104,45 @@ const ICONES: Record<string, { icone: Icone; cor: string }> = {
   Groq: { icone: BrainCircuit, cor: "#F55036" },
   Autenticação: { icone: ShieldCheck, cor: "#22D3EE" },
   Vite: { icone: SiVite, cor: "#9135FF" },
+  "React Native": { icone: SiReact, cor: "#61DAFB" },
   Microsserviços: { icone: Boxes, cor: "#38BDF8" },
+  // Automação, IA e DevOps
+  Playwright: { icone: IconePlaywright, cor: "#2EAD33" },
+  n8n: { icone: IconeN8n, cor: "#EA4B71" },
+  RAG: { icone: FileSearch, cor: "#C084FC" },
+  Selenium: { icone: SiSelenium, cor: "#43B02A" },
+  "OCR (Tesseract)": { icone: ScanText, cor: "#38BDF8" },
+  "Extração de PDF": { icone: FileText, cor: "#F87171" },
+  "XML NF-e / NFS-e": { icone: SiXml, cor: "#F59E0B" },
+  PowerShell: { icone: TbBrandPowershell, cor: "#5391FE" },
+  FFmpeg: { icone: SiFfmpeg, cor: "#5CB85C" },
+  Supabase: { icone: SiSupabase, cor: "#3ECF8E" },
+  Redis: { icone: SiRedis, cor: "#FF4438" },
+  Celery: { icone: SiCelery, cor: "#A9CC54" },
+  OpenAI: { icone: TbBrandOpenai, cor: "#FFFFFF" },
+  "Claude Code": { icone: SiClaude, cor: "#D97757" },
+  MCP: { icone: SiModelcontextprotocol, cor: "#FFFFFF" },
+  "Agentes de IA": { icone: SiAnthropic, cor: "#D97757" },
+  "GitHub Actions": { icone: SiGithubactions, cor: "#2088FF" },
+  "CI/CD": { icone: RefreshCw, cor: "#22D3EE" },
+  Vercel: { icone: SiVercel, cor: "#FFFFFF" },
+  Render: { icone: SiRender, cor: "#FFFFFF" },
+  "Testes automatizados": { icone: FlaskConical, cor: "#34D399" },
+  "Auditoria de dependências": { icone: ShieldCheck, cor: "#22D3EE" },
 };
+
+// Só o ícone (com a cor da marca), para usar em grupos de logos.
+export function IconeTecnologia({
+  nome,
+  tamanho = 16,
+}: {
+  nome: string;
+  tamanho?: number;
+}) {
+  const item = ICONES[nome];
+  if (!item) return null;
+  return <item.icone size={tamanho} color={item.cor} className="shrink-0" />;
+}
 
 export default function TechBadge({
   nome,
