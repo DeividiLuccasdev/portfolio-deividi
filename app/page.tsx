@@ -854,22 +854,22 @@ export default function Home() {
             />
           </div>
 
-          {/* AUTOMAÇÃO DE ESTOQUE (demonstração de referência) */}
+          {/* AUTOMAÇÃO DE ESTOQUE */}
           <div className="mt-6">
             <Projeto
               icone={Bot}
               titulo="Automação de Estoque no Varejo"
-              descricao="Demonstração de referência de um robô de estoque para loja virtual. O robô abre o módulo de estoque, filtra por canal e categoria, compara o saldo de cada produto com o estoque mínimo e destaca o que está em falta. Em seguida, calcula a reposição sugerida (no exemplo, 7 teclados para chegar ao mínimo de 10) e deixa a compra aguardando a aprovação do responsável. Etapas que exigem verificação humana, como o reCAPTCHA, ficam com o usuário. Fluxo simulado com dados fictícios."
-              tecnologias={["RPA", "Automação web", "Regras de negócio", "Controle de estoque", "Aprovação humana"]}
+              descricao="Robô em Python que opera o estoque do ERP Full-Stack pelo navegador, com Playwright. Ele entra no sistema, lê a tabela de estoque, compara o saldo de cada produto com o mínimo e destaca o que está em falta. Em seguida, calcula a reposição para voltar ao dobro do mínimo (no exemplo, 17 teclados e 12 webcams) e só lança as entradas depois da aprovação do responsável. A cada lançamento, confere o novo saldo na tabela. Execução em ambiente local, com produtos fictícios."
+              tecnologias={["Python", "Playwright", "RPA", "Regras de negócio", "Controle de estoque", "Aprovação humana"]}
               video="/projects/automacao-estoque/automacao-estoque.mp4"
               legendas="/projects/automacao-estoque/apresentacao.vtt"
-              duracaoVideo="28 s"
-              notaVideo="Demonstração de referência com fluxo simulado, loja fictícia e dados fictícios."
+              duracaoVideo="38 s"
+              notaVideo="Execução real do robô no ERP Full-Stack, em ambiente local e com produtos fictícios. A janela foi montada para a gravação, que também digita a aprovação."
               galeria={[
-                { src: "/projects/automacao-estoque/painel.jpg", nome: "Painel" },
-                { src: "/projects/automacao-estoque/filtros.jpg", nome: "Filtros" },
+                { src: "/projects/automacao-estoque/painel.jpg", nome: "Acesso" },
                 { src: "/projects/automacao-estoque/analise.jpg", nome: "Análise de estoque" },
                 { src: "/projects/automacao-estoque/reposicao.jpg", nome: "Reposição" },
+                { src: "/projects/automacao-estoque/conferencia.jpg", nome: "Conferência" },
               ]}
             />
           </div>
